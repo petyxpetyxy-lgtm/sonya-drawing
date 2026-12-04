@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf6f2">
+  <meta name="description" content="Тихий уголок для рисунков и добрых слов для любимой Соньки.">
+  <title>Для любимой Соньки — рисуй</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Для любимой Соньки">
+        <span class="brand-heart" aria-hidden="true">♡</span>
+        <span class="brand-copy"><strong>Для любимой Соньки</strong><small>ТВОЁ МЕСТО ДЛЯ РИСУНКОВ</small></span>
+      </a>
+      <div class="history-bar" aria-label="История рисунка">
+        <button class="icon-button" id="undoButton" title="Отменить (Ctrl+Z)" aria-label="Отменить" disabled><span aria-hidden="true">↶</span></button>
+        <button class="icon-button" id="redoButton" title="Повторить (Ctrl+Y)" aria-label="Повторить" disabled><span aria-hidden="true">↷</span></button>
+        <span class="toolbar-divider"></span>
+        <button class="icon-button clear-button" id="clearButton" title="Очистить лист" aria-label="Очистить лист"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>
+      </div>
+      <button class="save-button" id="saveButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg><span>Скачать рисунок</span></button>
+    </header>
+
+    <main class="studio">
+      <aside class="tool-panel" aria-label="Инструменты рисования">
+        <div class="panel-heading"><span>ИНСТРУМЕНТЫ</span><span class="tiny-heart">✳</span></div>
+        <div class="tool-grid">
+          <button class="tool-button active" data-tool="pencil" aria-pressed="true" title="Простой карандаш">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17.5 11-11 3.5 3.5-11 11L4 22l.5-4.5ZM13.5 7.5 16 5l3.5 3.5-2.5 2.5M4 17.5l4.5 4.5"/></svg><span>Карандаш</span>
+          </button>
+          <button class="tool-button" data-tool="mechanical" aria-pressed="false" title="Механический карандаш">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 17 10.5-12 3 2.7L8 20H5v-3Zm10.5-12L18 3l3 2.7-2.5 2.8M5 17l3 3"/><path d="m7.7 14 2.3 2"/></svg><span>Механический</span>
+          </button>
+          <button class="tool-button" data-tool="pen" aria-pressed="false" title="Ручка">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 18 2-5L17 3l4 4L11 17l-5 2Zm2-5 4 4m6-14 4 4M5 18l-1 3 3-1"/></svg><span>Ручка</span>
+          </button>
+          <button class="tool-button" data-tool="marker" aria-pressed="false" title="Фломастер">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 16 9-11 4 3-9 11H6v-3Zm9-11 2-2 5 4-3 2M6 16l4 3M5 21h14"/></svg><span>Фломастер</span>
+          </button>
+          <button class="tool-button" data-tool="highlighter" aria-pressed="false" title="Текстовыделитель">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 9-10 6 6-9 10H5v-6Zm9-10 6 6m-15 4 6 6m-6-2h14"/></svg><span>Выделитель</span>
+          </button>
+          <button class="tool-button" data-tool="chalk" aria-pressed="false" title="Мел / уголь">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 17 10-12 4 3-10 12H6v-3Zm10-12 2-2 4 3-2 2M6 17l4 3M4 22h16"/></svg><span>Мел / уголь</span>
+          </button>
+          <button class="tool-button erase-tool" data-tool="eraser" aria-pressed="false" title="Ластик">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 14 9-10 8 7-9 10H8l-4-4v-3Zm9 7 6-7M13 4l8 7M7 11l8 8"/></svg><span>Ластик</span>
+          </button>
+        </div>
+
+        <div class="panel-rule"></div>
+        <section class="settings-block" aria-label="Настройки инструмента">
+          <div class="settings-title"><span>НАСТРОЙКИ</span><span id="toolBadge">HB</span></div>
+          <h2 id="activeToolName">Простой карандаш</h2>
+          <p class="tool-description" id="toolDescription">Мягкий графитовый штрих с живой фактурой и изменением нажима.</p>
+          <label class="range-label" for="sizeControl"><span>Толщина</span><output id="sizeValue">12 px</output></label>
+          <input id="sizeControl" type="range" min="1" max="48" value="12">
+          <label class="range-label" for="opacityControl"><span>Насыщенность</span><output id="opacityValue">48%</output></label>
+          <input id="opacityControl" type="range" min="5" max="100" value="48">
+          <div class="pencil-options" id="pencilOptions">
+            <label class="range-label" for="hardnessControl"><span>Твёрдость графита</span><output id="hardnessValue">35%</output></label>
+            <input id="hardnessControl" type="range" min="0" max="100" value="35">
+            <label class="range-label" for="grainControl"><span>Зернистость</span><output id="grainValue">58%</output></label>
+            <input id="grainControl" type="range" min="0" max="100" value="58">
+            <label class="toggle-row"><span>Нажим пера</span><input id="pressureToggle" type="checkbox" checked><span class="toggle-ui"></span></label>
+          </div>
+        </section>
+
+        <div class="panel-rule color-rule"></div>
+        <section class="color-block" aria-label="Цвет">
+          <div class="settings-title"><span>ЦВЕТ</span><button class="reset-color" id="resetColor" type="button">Сбросить</button></div>
+          <div class="swatches" role="group" aria-label="Быстрые цвета">
+            <button class="swatch selected" style="--swatch:#514a46" data-color="#514a46" title="Графитовый" aria-label="Графитовый"></button>
+            <button class="swatch" style="--swatch:#df7892" data-color="#df7892" title="Розовый" aria-label="Розовый"></button>
+            <button class="swatch" style="--swatch:#6c91c5" data-color="#6c91c5" title="Голубой" aria-label="Голубой"></button>
+            <button class="swatch" style="--swatch:#82a58d" data-color="#82a58d" title="Зелёный" aria-label="Зелёный"></button>
+            <button class="swatch" style="--swatch:#e2a260" data-color="#e2a260" title="Оранжевый" aria-label="Оранжевый"></button>
+            <button class="swatch" style="--swatch:#9778bd" data-color="#9778bd" title="Сиреневый" aria-label="Сиреневый"></button>
+            <label class="custom-color" title="Выбрать свой цвет"><input id="colorPicker" type="color" value="#514a46" aria-label="Выбрать цвет"><span>＋</span></label>
+          </div>
+          <div class="color-current"><span id="colorPreview"></span><span id="colorHex">#514A46</span></div>
+        </section>
+        <div class="panel-footer"><span class="save-dot"></span><span>Рисунок не отправляется на сервер</span></div>
+      </aside>
+
+      <section class="desk" aria-label="Лист для рисования">
+        <div class="desk-topline"><span><i></i> МОЁ ПРОСТРАНСТВО</span><span id="paperStatus">ЛИСТ ГОТОВ</span></div>
+        <div class="paper-wrap">
+          <div class="paper" id="paper">
+            <canvas id="drawingCanvas" aria-label="Белый лист для рисования"></canvas>
+            <div class="paper-corner" aria-hidden="true"><span>С</span><b>♡</b></div>
+          </div>
+          <div class="paper-shadow"></div>
+        </div>
+        <div class="desk-bottomline"><span><kbd>ЛКМ</kbd> рисовать</span><span><kbd>Ctrl</kbd> + <kbd>Z</kbd> отменить</span><span id="zoomLabel">100% · холст подстроен под экран</span></div>
+      </section>
+    </main>
+    <footer class="app-footer"><span>Сделано с теплом <b>♡</b></span><span>Хорошее настроение появится само собой</span></footer>
+  </div>
+
+  <div class="compliment" id="compliment" role="status" aria-live="polite" aria-hidden="true">
+    <div class="compliment-icon" aria-hidden="true">♡</div><div class="compliment-copy"><small>НЕЖНОЕ НАПОМИНАНИЕ</small><p id="complimentText"></p></div><button id="closeCompliment" aria-label="Закрыть пожелание">×</button>
+  </div>
+  <div class="confirm-backdrop" id="clearDialog" aria-hidden="true">
+    <section class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+      <span class="confirm-heart">♡</span><h2 id="clearTitle">Начать с чистого листа?</h2><p>Текущий рисунок исчезнет. Если передумаешь, сразу нажми «Отменить».</p>
+      <div class="confirm-actions"><button id="cancelClear" class="quiet-button">Оставить рисунок</button><button id="confirmClear" class="danger-button">Очистить лист</button></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
