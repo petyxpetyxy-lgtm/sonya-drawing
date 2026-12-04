@@ -13,6 +13,8 @@
   const mobilePaletteToggle = document.querySelector('#mobilePaletteToggle');
   const mobilePaletteBackdrop = document.querySelector('#mobilePaletteBackdrop');
   const closeMobilePalette = document.querySelector('#closeMobilePalette');
+  const clearButton = document.querySelector('#clearButton');
+  const mobileClearButton = document.querySelector('#mobileClearButton');
   const defaultColor = '#514a46';
   const toolInfo = {
     pencil: { name: 'Простой карандаш', badge: 'HB', description: 'Мягкий графитовый штрих с живой фактурой и изменением нажима.', size: 12, opacity: 48 },
@@ -267,8 +269,11 @@
   });
 
   const dialog = document.querySelector('#clearDialog');
-  document.querySelector('#clearButton').addEventListener('click', () => { dialog.classList.add('open'); dialog.setAttribute('aria-hidden', 'false'); document.querySelector('#cancelClear').focus(); });
-  function closeDialog() { dialog.classList.remove('open'); dialog.setAttribute('aria-hidden', 'true'); document.querySelector('#clearButton').focus(); }
+  let clearDialogTrigger = clearButton;
+  function openClearDialog(event) { clearDialogTrigger = event.currentTarget; dialog.classList.add('open'); dialog.setAttribute('aria-hidden', 'false'); document.querySelector('#cancelClear').focus(); }
+  clearButton.addEventListener('click', openClearDialog);
+  mobileClearButton.addEventListener('click', openClearDialog);
+  function closeDialog() { dialog.classList.remove('open'); dialog.setAttribute('aria-hidden', 'true'); clearDialogTrigger.focus(); }
   document.querySelector('#cancelClear').addEventListener('click', closeDialog);
   document.querySelector('#confirmClear').addEventListener('click', () => { snapshot(); ctx.clearRect(0, 0, canvas.width, canvas.height); document.querySelector('#paperStatus').textContent = 'ЛИСТ ГОТОВ'; closeDialog(); });
   dialog.addEventListener('click', event => { if (event.target === dialog) closeDialog(); });

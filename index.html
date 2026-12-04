@@ -50,12 +50,17 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 14 9-10 8 7-9 10H8l-4-4v-3Zm9 7 6-7M13 4l8 7M7 11l8 8"/></svg><span>Ластик</span>
           </button>
         </div>
-        <button class="mobile-palette-toggle" id="mobilePaletteToggle" type="button" aria-expanded="false" aria-controls="colorBlock">
-          <span class="mobile-palette-current" id="mobilePaletteCurrent"></span>
-          <span>Палитра цветов</span>
-          <span class="mobile-palette-hex" id="mobilePaletteHex">#514A46</span>
-          <span class="mobile-palette-chevron" aria-hidden="true">⌃</span>
-        </button>
+        <div class="mobile-action-row">
+          <button class="mobile-palette-toggle" id="mobilePaletteToggle" type="button" aria-expanded="false" aria-controls="colorBlock">
+            <span class="mobile-palette-current" id="mobilePaletteCurrent"></span>
+            <span>Палитра цветов</span>
+            <span class="mobile-palette-hex" id="mobilePaletteHex">#514A46</span>
+            <span class="mobile-palette-chevron" aria-hidden="true">⌃</span>
+          </button>
+          <button class="mobile-clear-button" id="mobileClearButton" type="button" aria-label="Стереть всё" title="Стереть всё">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg><span>Стереть всё</span>
+          </button>
+        </div>
         <button class="mobile-palette-backdrop" id="mobilePaletteBackdrop" type="button" aria-label="Закрыть палитру" aria-hidden="true" tabindex="-1"></button>
 
         <div class="panel-rule"></div>
