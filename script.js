@@ -9,6 +9,10 @@
   const grainControl = document.querySelector('#grainControl');
   const pressureToggle = document.querySelector('#pressureToggle');
   const colorPicker = document.querySelector('#colorPicker');
+  const toolPanel = document.querySelector('.tool-panel');
+  const mobilePaletteToggle = document.querySelector('#mobilePaletteToggle');
+  const mobilePaletteBackdrop = document.querySelector('#mobilePaletteBackdrop');
+  const closeMobilePalette = document.querySelector('#closeMobilePalette');
   const defaultColor = '#514a46';
   const toolInfo = {
     pencil: { name: 'Простой карандаш', badge: 'HB', description: 'Мягкий графитовый штрих с живой фактурой и изменением нажима.', size: 12, opacity: 48 },
@@ -238,10 +242,21 @@
     colorPicker.value = color;
     document.querySelector('#colorPreview').style.background = color;
     document.querySelector('#colorHex').textContent = color.toUpperCase();
+    document.querySelector('#mobilePaletteCurrent').style.background = color;
+    document.querySelector('#mobilePaletteHex').textContent = color.toUpperCase();
     document.querySelectorAll('.swatch').forEach(button => button.classList.toggle('selected', button.dataset.color.toLowerCase() === color.toLowerCase()));
   }
-  document.querySelectorAll('.swatch').forEach(button => button.addEventListener('click', () => setColor(button.dataset.color)));
+  function setMobilePaletteOpen(open) {
+    toolPanel.classList.toggle('mobile-palette-open', open);
+    mobilePaletteToggle.setAttribute('aria-expanded', String(open));
+    mobilePaletteBackdrop.setAttribute('aria-hidden', String(!open));
+  }
+  mobilePaletteToggle.addEventListener('click', () => setMobilePaletteOpen(!toolPanel.classList.contains('mobile-palette-open')));
+  mobilePaletteBackdrop.addEventListener('click', () => setMobilePaletteOpen(false));
+  closeMobilePalette.addEventListener('click', () => setMobilePaletteOpen(false));
+  document.querySelectorAll('.swatch').forEach(button => button.addEventListener('click', () => { setColor(button.dataset.color); setMobilePaletteOpen(false); }));
   colorPicker.addEventListener('input', () => setColor(colorPicker.value));
+  colorPicker.addEventListener('change', () => setMobilePaletteOpen(false));
   document.querySelector('#resetColor').addEventListener('click', () => setColor(defaultColor));
 
   document.querySelector('#undoButton').addEventListener('click', undo);

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fbf6f2">
   <meta name="description" content="Тихий уголок для рисунков и добрых слов для любимой Соньки.">
   <title>Для любимой Соньки — рисуй</title>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <div class="app-shell">
@@ -50,6 +50,13 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 14 9-10 8 7-9 10H8l-4-4v-3Zm9 7 6-7M13 4l8 7M7 11l8 8"/></svg><span>Ластик</span>
           </button>
         </div>
+        <button class="mobile-palette-toggle" id="mobilePaletteToggle" type="button" aria-expanded="false" aria-controls="colorBlock">
+          <span class="mobile-palette-current" id="mobilePaletteCurrent"></span>
+          <span>Палитра цветов</span>
+          <span class="mobile-palette-hex" id="mobilePaletteHex">#514A46</span>
+          <span class="mobile-palette-chevron" aria-hidden="true">⌃</span>
+        </button>
+        <button class="mobile-palette-backdrop" id="mobilePaletteBackdrop" type="button" aria-label="Закрыть палитру" aria-hidden="true" tabindex="-1"></button>
 
         <div class="panel-rule"></div>
         <section class="settings-block" aria-label="Настройки инструмента">
@@ -70,8 +77,8 @@
         </section>
 
         <div class="panel-rule color-rule"></div>
-        <section class="color-block" aria-label="Цвет">
-          <div class="settings-title"><span>ЦВЕТ</span><button class="reset-color" id="resetColor" type="button">Сбросить</button></div>
+        <section class="color-block" id="colorBlock" aria-label="Цвет">
+          <div class="settings-title"><span>ВЫБЕРИ ЦВЕТ</span><button class="palette-close" id="closeMobilePalette" type="button" aria-label="Закрыть палитру">×</button><button class="reset-color" id="resetColor" type="button">Сбросить</button></div>
           <div class="swatches" role="group" aria-label="Быстрые цвета">
             <button class="swatch selected" style="--swatch:#514a46" data-color="#514a46" title="Графитовый" aria-label="Графитовый"></button>
             <button class="swatch" style="--swatch:#df7892" data-color="#df7892" title="Розовый" aria-label="Розовый"></button>
